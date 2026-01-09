@@ -1,0 +1,8 @@
+{
+  "name": "태이놀이터탐색기 (Taei Playground Explorer)",
+  "description": "1-5세 영유아 가정을 위한 위치 기반 맞춤형 놀이 공간 추천 서비스입니다.",
+  "requestFramePermissions": [
+    "geolocation",
+    "microphone"
+  ]
+}
