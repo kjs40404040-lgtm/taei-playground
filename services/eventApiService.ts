@@ -1,8 +1,10 @@
 // 공공데이터 API 서비스 - TourAPI 연동
 import type { EventItem } from '../types';
 
-// 배포 환경에서는 VITE_API_URL 환경변수 사용
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3003';
+// Vercel Serverless Function 사용 (배포 시 /api/events로 호출)
+// 로컬 개발 시에는 localhost:3003 사용
+const isDev = typeof window !== 'undefined' && window.location.hostname === 'localhost';
+const API_BASE_URL = isDev ? 'http://localhost:3003' : '';
 
 // 지역명을 서버가 인식할 수 있는 형식으로 변환
 const regionNameMap: { [key: string]: string } = {
